@@ -169,4 +169,8 @@ static inline void susfs_clear_current_proc_no_su(void) {
 		inode && inode->i_mapping && \
 		unlikely(test_bit(AS_FLAGS_OPEN_REDIRECT, &inode->i_mapping->flags)) && \
 		susfs_is_current_proc_umounted_app()
+#ifndef KSU_NO_PREINIT
+#define KSU_NO_PREINIT
+#endif
+
 #endif // #ifndef KSU_SUSFS_DEF_H
